@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+    <h1>Selamat datang, {{ user.full_name or user.username }}!</h1>
+    <p class="subtitle">Halaman Beranda</p>
+
+    <div style="background:#6e8e78; border:1px solid #0d6692; border-radius:24px;    padding:24px; margin: 24px 0;">
+        <p style="font-size:1rem; color:#020206;">Halo <strong>{{ user.username }}</strong>, ada yang bisa saya bantu?</p>
+    </div>
+
+    {% if message %}
+    <div style="padding:12px; background:#e6ffed; border:1px solid #9fe3b8; border-radius:8px;">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div style="margin:12px 0;">
+        <form action="/beranda/{{ user.id }}/upload" method="post" enctype="multipart/form-data">
+            <label for="file">Upload tugas (PDF / gambar / zip):</label><br>
+            <input type="file" name="upload" id="file" required>
+            <button type="submit" class="btn btn-primary" style="margin-left:8px;">Upload</button>
+        </form>
+    </div>
+
+    {% if files %}
+    <div style="margin-top:16px;">
+        <h3>File Tugas Anda</h3>
+        <ul>
+        {% for f in files %}
+            <li>
+                <a href="/{{ f.saved_path }}" target="_blank">{{ f.filename }}</a>
+                <small style="color:#666"> - {{ f.uploaded_at }}</small>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div style="display:grid; gap:16px;">
+        <a href="/profile/{{ user.id }}" class="btn btn-secondary"
+           style="padding:16px; font-size:1.05rem; text-align:center;">Lihat Profil</a>
+        <a href="/logout" class="btn btn-primary"
+           style="padding:16px; font-size:1.05rem; text-align:center;">Logout</a>
+    </div>
+</div>
+{% endblock %}

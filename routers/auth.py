@@ -91,8 +91,8 @@ def login_user(
             "error": "Username atau password salah!"
         })
 
-    # Login berhasil → redirect ke halaman profil
-    return RedirectResponse(url=f"/profile/{user.id}", status_code=303)
+    # Login berhasil → redirect ke halaman beranda
+    return RedirectResponse(url=f"/beranda/{user.id}", status_code=303)
 
 
 # ── LOGOUT ────────────────────────────────────────────────

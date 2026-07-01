@@ -5,7 +5,8 @@
 # kita tulis class Python, SQLAlchemy yang urus SQL-nya.
 # ============================================================
 
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
+from sqlalchemy.sql import func
 from database import Base
 
 # Class User merepresentasikan tabel bernama "users" di database.
@@ -37,3 +38,18 @@ class User(Base):
 
     # Nama file foto profil. Kosong kalau belum upload.
     photo = Column(String, nullable=True)
+
+
+# Class TaskFile menyimpan info file tugas yang diupload oleh user
+class TaskFile(Base):
+    __tablename__ = "File_Upload"
+
+    id = Column(Integer, primary_key=True, index=True)
+    # nama file seperti dikirim user (untuk ditampilkan)
+    filename = Column(String, nullable=False)
+    # path file yang disimpan di server (relative path)
+    saved_path = Column(String, nullable=False)
+    # pemilik file (user.id)
+    owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    # waktu upload
+    uploaded_at = Column(DateTime(timezone=True), server_default=func.now())
